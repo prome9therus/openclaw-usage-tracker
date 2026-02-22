@@ -8,7 +8,8 @@
 
 - 📊 **扫描 session 记录** — 自动扫描 `~/.openclaw/agents/*/sessions/*.jsonl`
 - 💰 **计算成本** — 基于模型定价（input/output/cacheRead/cacheWrite）
-- 🎯 **缓存命中率** — 自动计算 cache hit rate
+- 🎯 **缓存命中率** — 自动计算 cache hit rate（token 级别）
+- 💬 **缓存命中消息数** — 统计有多少消息使用了缓存（消息级别）
 - 📅 **灵活过滤** — 按日期、session、时间范围筛选
 - 🔌 **离线工作** — 无需 API key，直接读取本地日志
 - 🚀 **支持多模型** — Claude、Kimi、GPT、Qwen、MiniMax 等
@@ -80,36 +81,33 @@ node ~/.openclaw/skills/usage-tracker/scripts/usage-report.js --simple
 ### 详细报告（默认）
 
 ```
-💸 Daily Usage Report (2026-02-22 - Today)
+💸 Daily Usage Report (2026-02-22)
 ================================================================================
 
-📊 claude-sonnet-4-6
-   Messages: 21
-   Input:           188 tokens  →  $0.00
-   Output:         4.2k tokens  →  $0.06
-   CacheRead:    490.7k tokens  →  $0.15
-   CacheWrite:   376.0k tokens  →  $1.41
-   Total:        871.0k tokens  →  $1.62
+📊 claude-sonnet-4-5
+   Messages: 311
+   Cache Hit Messages: 306 (98.4%)
+   Input:          3.1k tokens  →  $0.01
+   Output:        99.2k tokens  →  $1.49
+   CacheRead:     24.5m tokens  →  $7.35
+   CacheWrite:     4.2m tokens  →  $15.76
+   💾 Cache Hit Rate: 100.0%
+   Total:         28.8m tokens  →  $24.61
 
-📊 claude-opus-4-6
-   Messages: 99
-   Input:           147 tokens  →  $0.00
-   Output:        22.2k tokens  →  $1.67
-   CacheRead:      7.7m tokens  →  $11.62
-   CacheWrite:     2.6m tokens  →  $49.19
-   Total:         10.4m tokens  →  $62.48
-
-📊 kimi-k2.5
-   Messages: 48
-   Input:        873.6k tokens  →  $0.52
-   Output:        17.4k tokens  →  $0.04
-   CacheRead:      1.5m tokens  →  $0.45
-   CacheWrite:        0 tokens  →  $0.00
-   Total:          2.4m tokens  →  $1.02
+📊 MiniMax-M2.5-highspeed
+   Messages: 5
+   Cache Hit Messages: 2 (40.0%)
+   Input:            96 tokens  →  $0.00
+   Output:          230 tokens  →  $0.00
+   CacheRead:    117.6k tokens  →  $0.00
+   CacheWrite:   133.1k tokens  →  $0.05
+   💾 Cache Hit Rate: 99.9%
+   Total:        251.0k tokens  →  $0.05
 
 ================================================================================
-💰 Grand Total: $65.19 · 13.8m tokens · 179 messages
-📈 Average: $0.36 per message
+💰 Grand Total: $24.66 · 29.0m tokens · 320 messages
+💾 Overall Cache Hit Rate: 100.0%
+📈 Average: $0.08 per message
 ```
 
 ### 简洁报告（--simple）

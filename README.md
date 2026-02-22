@@ -10,6 +10,7 @@ Track OpenClaw token usage and cost from session transcripts.
 - Extracts token usage (input, output, cacheRead, cacheWrite)
 - Calculates costs based on model pricing
 - **Calculates cache hit rate** — `cacheRead / (input + cacheRead) × 100%`
+- **Tracks cache hit messages** — shows how many messages used cache (message-level statistics)
 - Supports filtering by date, session, or time range
 - No API key needed — works directly from local logs
 
@@ -68,26 +69,33 @@ node ~/.openclaw/workspace/skills/usage-tracker/scripts/usage-report.js --simple
 ## Example Output
 
 ```
-📊 使用量统计 (2026-02-15)
+💸 Daily Usage Report (2026-02-22)
+================================================================================
 
-🤖 Model: anthropic/claude-sonnet-4-5
-  📥 Input:         1,234,567 tokens  ($1.48)
-  📤 Output:          234,567 tokens  ($3.52)
-  💾 Cache Read:      567,890 tokens  ($0.06)
-  ✍️  Cache Write:    123,456 tokens  ($0.46)
-  💾 Cache Hit Rate: 31.5%
-  💰 Subtotal:       2,160,480 tokens  ($5.52)
+📊 claude-sonnet-4-5
+   Messages: 311
+   Cache Hit Messages: 306 (98.4%)
+   Input:          3.1k tokens  →  $0.01
+   Output:        99.2k tokens  →  $1.49
+   CacheRead:     24.5m tokens  →  $7.35
+   CacheWrite:     4.2m tokens  →  $15.76
+   💾 Cache Hit Rate: 100.0%
+   Total:         28.8m tokens  →  $24.61
 
-🤖 Model: openai/gpt-4o
-  📥 Input:           456,789 tokens  ($1.14)
-  📤 Output:           89,012 tokens  ($3.36)
-  💾 Cache Hit Rate: 0.0%
-  💰 Subtotal:        545,801 tokens  ($4.50)
+📊 MiniMax-M2.5-highspeed
+   Messages: 5
+   Cache Hit Messages: 2 (40.0%)
+   Input:            96 tokens  →  $0.00
+   Output:          230 tokens  →  $0.00
+   CacheRead:    117.6k tokens  →  $0.00
+   CacheWrite:   133.1k tokens  →  $0.05
+   💾 Cache Hit Rate: 99.9%
+   Total:        251.0k tokens  →  $0.05
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💵 Total Cost: $10.02
-📊 Total Tokens: 2,706,281
-💾 Overall Cache Hit Rate: 23.9%
+================================================================================
+💰 Grand Total: $24.66 · 29.0m tokens · 320 messages
+💾 Overall Cache Hit Rate: 100.0%
+📈 Average: $0.08 per message
 ```
 
 ## How It Works
