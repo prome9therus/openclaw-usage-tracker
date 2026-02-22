@@ -52,7 +52,8 @@ function mergeModelStats(target, source) {
         output: 0,
         cacheRead: 0,
         cacheWrite: 0,
-        messages: 0
+        messages: 0,
+        cacheHitMessages: 0
       };
     }
     target[model].input += stats.input;
@@ -60,6 +61,7 @@ function mergeModelStats(target, source) {
     target[model].cacheRead += stats.cacheRead;
     target[model].cacheWrite += stats.cacheWrite;
     target[model].messages += stats.messages;
+    target[model].cacheHitMessages += (stats.cacheHitMessages || 0);
   }
 }
 
@@ -117,7 +119,8 @@ async function scanByDateRange(sessionsDir, startDate, endDate) {
           output: 0,
           cacheRead: 0,
           cacheWrite: 0,
-          messages: 0
+          messages: 0,
+          cacheHitMessages: 0
         };
       }
       
@@ -127,6 +130,9 @@ async function scanByDateRange(sessionsDir, startDate, endDate) {
       modelStats[model].cacheRead += cacheRead;
       modelStats[model].cacheWrite += cacheWrite;
       modelStats[model].messages += 1;
+      if (cacheRead > 0) {
+        modelStats[model].cacheHitMessages += 1;
+      }
     }
   }
   
@@ -169,7 +175,8 @@ async function scanRecentSessions(sessionsDir, maxFiles = 3) {
           output: 0,
           cacheRead: 0,
           cacheWrite: 0,
-          messages: 0
+          messages: 0,
+          cacheHitMessages: 0
         };
       }
       
@@ -178,6 +185,9 @@ async function scanRecentSessions(sessionsDir, maxFiles = 3) {
       modelStats[model].cacheRead += cacheRead;
       modelStats[model].cacheWrite += cacheWrite;
       modelStats[model].messages += 1;
+      if (cacheRead > 0) {
+        modelStats[model].cacheHitMessages += 1;
+      }
     }
   }
   
@@ -240,8 +250,14 @@ function printDetailedReport(modelStats, title) {
       ? (stats.cacheRead / (stats.input + stats.cacheRead) * 100).toFixed(1)
       : '0.0';
     
+    // 计算缓存命中消息百分比
+    const cacheHitMessagesPercent = stats.messages > 0 
+      ? (stats.cacheHitMessages / stats.messages * 100).toFixed(1)
+      : '0.0';
+    
     console.log(`\n📊 ${model}`);
     console.log(`   Messages: ${stats.messages}`);
+    console.log(`   Cache Hit Messages: ${stats.cacheHitMessages} (${cacheHitMessagesPercent}%)`);
     console.log(`   Input:      ${formatTokens(stats.input).padStart(8)} tokens  →  ${formatUsd(stats.input * costs.input / 1_000_000)}`);
     console.log(`   Output:     ${formatTokens(stats.output).padStart(8)} tokens  →  ${formatUsd(stats.output * costs.output / 1_000_000)}`);
     console.log(`   CacheRead:  ${formatTokens(stats.cacheRead).padStart(8)} tokens  →  ${formatUsd(stats.cacheRead * costs.cacheRead / 1_000_000)}`);
